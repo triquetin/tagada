@@ -1,0 +1,47 @@
+[project]
+name = "tagada"
+version = "0.1.0"
+description = "Topological and geometric analysis of model representations, with a fiber-bundle test over a base space"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tristan Quetin", email = "tristan.quetin@enpc.fr" }]
+requires-python = ">=3.12"
+keywords = ["topological data analysis", "representation analysis", "mapper",
+            "persistent homology", "fiber bundle", "geolocation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "gudhi>=3.10",
+    "joblib>=1.4",
+    "networkx>=3.3",
+    "numba>=0.60",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "plotly>=6.0",
+    "ripser>=0.6.8",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+app = ["dash>=4.0", "pillow>=10.0"]
+data = ["webdataset>=0.2"]
+gpu = ["torch>=2.3"]
+extras = ["kmapper>=2.0", "pot>=0.9", "scikit-dimension>=0.3", "umap-learn>=0.5"]
+all = ["tagada[app,data,gpu,extras]"]
+
+[project.scripts]
+osv5m-report = "tagada.osv5m_vlm:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"

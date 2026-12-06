@@ -1,0 +1,12 @@
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info
+.venv/
+uv.lock
+reports/
+.tagada_cache/
+.tagada_thumbs/
+examples/*.tar
+examples/*.html
